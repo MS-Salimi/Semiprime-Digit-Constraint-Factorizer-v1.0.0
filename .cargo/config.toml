@@ -1,0 +1,12 @@
+# ==============================================================================
+# File:            .cargo/config.toml
+# Purpose:         Target-specific Cargo compiler flags to link the Microsoft
+#                  C Runtime (CRT) statically into the Windows binary.
+# Structure:       Single target configuration block for x86_64-pc-windows-msvc.
+# Required Inputs: Cargo invocation targeting x86_64-pc-windows-msvc.
+# Final Output:    Produces a truly standalone .exe that runs on any 64-bit
+#                  Windows system without requiring VC++ Redistributable DLLs.
+# ==============================================================================
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

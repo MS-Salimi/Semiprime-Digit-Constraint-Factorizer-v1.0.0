@@ -1,0 +1,43 @@
+// =============================================================================
+// File:            assets/app.rc
+// Purpose:         Windows Resource Script embedding the multi-resolution
+//                  application icon and PE file version metadata into the .exe.
+// Structure:       1. Primary application icon declaration (Resource ID 1).
+//                  2. Standard VERSIONINFO block with numeric flags (no external
+//                     Windows SDK header includes required).
+// Required Inputs: assets/app_icon.ico (multi-resolution 16x16..256x256 icon),
+//                  compiled by rc.exe or windres.exe via build.rs.
+// Final Output:    Compiled binary resource (.res / .o) linked into the final
+//                  Windows executable so Explorer, Taskbar, and Properties
+//                  display the custom icon and metadata.
+// =============================================================================
+
+1 ICON "app_icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Semiprime Research Tools"
+            VALUE "FileDescription", "k-Digit Semiprime Digit-Constraint Factorizer"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "semiprime_digit_factorizer"
+            VALUE "OriginalFilename", "semiprime_digit_factorizer.exe"
+            VALUE "ProductName", "Semiprime Digit-Constraint Factorizer"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

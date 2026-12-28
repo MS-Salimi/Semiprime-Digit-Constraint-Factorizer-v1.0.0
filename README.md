@@ -1,4 +1,23 @@
 # Semiprime Digit-Constraint Factorizer (Rust + egui)
+<p align="center">
+  <a href="https://github.com/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/releases/latest">
+    <img src="https://img.shields.io/github/v/release/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0?style=flat-square&color=2563eb&label=Latest%20Release" alt="Latest Release">
+  </a>
+  <a href="https://github.com/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/releases">
+    <img src="https://img.shields.io/github/downloads/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/total?style=flat-square&color=16a34a&label=Downloads" alt="Total Downloads">
+  </a>
+  <a href="https://github.com/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/actions/workflows/build-windows-exe.yml">
+    <img src="https://github.com/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/actions/workflows/build-windows-exe.yml/badge.svg" alt="Build Windows EXE">
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square" alt="Windows x64">
+  <img src="https://img.shields.io/badge/Built%20with-Rust%20%2B%20egui-dea584?style=flat-square&logo=rust&logoColor=white" alt="Rust + egui">
+</p>
+
+<p align="center">
+  <a href="https://github.com/MS-Salimi/Semiprime-Digit-Constraint-Factorizer-v1.0.0/releases/latest/download/semiprime_digit_factorizer.exe">
+    <img src="https://img.shields.io/badge/Download_Latest-semiprime__digit__factorizer.exe-16a34a?style=for-the-badge&logo=github&logoColor=white" alt="Download semiprime_digit_factorizer.exe">
+  </a>
+</p>
 
 A high-performance, standalone Windows desktop application written in **Rust** using **`eframe` / `egui`** that factors any $k$-digit semiprime $x = m \times n$ ($m \le n$, up to 38 digits in native 128-bit unsigned arithmetic) through **step-by-step digit-constraint propagation** and **Base-10 Hensel lifting**.
 

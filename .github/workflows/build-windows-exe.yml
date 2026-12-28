@@ -1,0 +1,78 @@
+# ==============================================================================
+# File:            .github/workflows/build-windows-exe.yml
+# Purpose:         Automated GitHub Actions CI/CD workflow that runs the Rust
+#                  unit test suite and compiles a standalone 64-bit Windows
+#                  executable (.exe) with static CRT and embedded custom icon.
+# Structure:       1. Triggers: push to main/master, version tags (v*), and
+#                     manual execution via the GitHub Actions "Run workflow" UI.
+#                  2. Environment setup: windows-latest runner, stable Rust
+#                     toolchain, MSVC Developer Command Prompt (for rc.exe), and
+#                     Cargo build caching.
+#                  3. Verification & build: `cargo test --release` followed by
+#                     `cargo build --release --target x86_64-pc-windows-msvc`.
+#                  4. Packaging: uploads the standalone .exe as a downloadable
+#                     GitHub Actions artifact (and publishes a GitHub Release on
+#                     version tags).
+# Required Inputs: Repository containing Cargo.toml, .cargo/config.toml,
+#                  build.rs, src/*, and assets/* (app.rc, app_icon.ico,
+#                  window_icon_64x64.rgba).
+# Final Output:    Downloadable artifact `semiprime_digit_factorizer-windows-x64`
+#                  containing `semiprime_digit_factorizer.exe`.
+# ==============================================================================
+
+name: Build Standalone Windows EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x64 (.exe)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain (MSVC x64)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Activate MSVC Developer Environment (enables rc.exe)
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Cache Cargo dependencies and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run mathematical unit tests
+        run: cargo test --release --target x86_64-pc-windows-msvc
+
+      - name: Compile standalone Windows executable (.exe)
+        run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Verify executable binary
+        shell: pwsh
+        run: |
+          $exe = "target\x86_64-pc-windows-msvc\release\semiprime_digit_factorizer.exe"
+          if (-not (Test-Path $exe)) { throw "Expected executable not found at $exe" }
+          Get-Item $exe | Select-Object Name, Length, LastWriteTime
+
+      - name: Upload standalone .exe as GitHub Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: semiprime_digit_factorizer-windows-x64
+          path: target/x86_64-pc-windows-msvc/release/semiprime_digit_factorizer.exe
+          if-no-files-found: error
+
+      - name: Attach .exe to GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/x86_64-pc-windows-msvc/release/semiprime_digit_factorizer.exe
